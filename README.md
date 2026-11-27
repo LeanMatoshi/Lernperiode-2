@@ -57,3 +57,8 @@ Ich habe beim Neuen Spiel weiter gemacht. Ich finde die Idee des Spieles sehr gu
 Hausaufgabe:
 - [x] Ich will noch einbauen eine Hilfe zur verfügung steht die Alle Optionen erklärt.
 
+**27.11.2026**
+- [ ]
+- [ ]
+  
+
