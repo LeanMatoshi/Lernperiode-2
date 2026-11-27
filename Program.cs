@@ -1,6 +1,5 @@
 using TextAdventure;
 
-// --- Name abfragen und begrüssen ---
 Console.Write("Wie heisst du? ");
 string? name = Console.ReadLine()?.Trim();
 if (string.IsNullOrEmpty(name))
@@ -9,7 +8,7 @@ if (string.IsNullOrEmpty(name))
 }
 Console.WriteLine($"Hallo, {name}");
 
-// --- Räume anlegen und verbinden ---
+
 var keller = new Raum("Keller", "Es ist kalt und feucht. Irgendwo tropft es.");
 var halle = new Raum("Eingangshalle", "Eine grosse Halle mit knarrendem Holzboden.");
 var turm = new Raum("Turmzimmer", "Ein enger Raum mit Aussicht auf nichts Besonderes.");
@@ -19,11 +18,11 @@ halle.Sued = keller;
 halle.Nord = turm;
 turm.Sued = halle;
 
-// --- Items verteilen ---
+
 keller.Items.Add("Schlüssel");
 halle.Items.Add("Fackel");
 
-// --- Verschlossene Tür: Turm geht nur mit Schlüssel ---
+
 turm.BenoetigtesItem = "Schlüssel";
 
 var inventar = new List<string>();
@@ -32,7 +31,7 @@ Raum aktuellerRaum = halle;
 Console.WriteLine("Tipp: Mit 'hilfe' siehst du alle Befehle.");
 aktuellerRaum.Ausgeben();
 
-// --- Hauptschleife: endet erst bei "beenden" ---
+
 bool laeuft = true;
 while (laeuft)
 {
@@ -86,7 +85,7 @@ while (laeuft)
 
 Console.WriteLine($"Tschüss, {name}!");
 
-// Wechselt in den Zielraum, falls es einen gibt und die Tür nicht verschlossen ist.
+
 static Raum Gehe(Raum aktuell, Raum? ziel, List<string> inventar)
 {
     if (ziel == null)
@@ -112,7 +111,7 @@ static Raum Gehe(Raum aktuell, Raum? ziel, List<string> inventar)
     return ziel;
 }
 
-// Nimmt ein Item aus dem Raum ins Inventar.
+
 static void Nimm(Raum raum, List<string> inventar, string itemName)
 {
     string? gefunden = raum.Items.FirstOrDefault(i => i.Equals(itemName, StringComparison.OrdinalIgnoreCase));
