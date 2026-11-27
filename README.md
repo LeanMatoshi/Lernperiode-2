@@ -58,7 +58,13 @@ Hausaufgabe:
 - [x] Ich will noch einbauen eine Hilfe zur verfügung steht die Alle Optionen erklärt.
 
 **27.11.2026**
-- [ ]
-- [ ]
+- [x] Die Fackel einen Nutzen bringen.
+- [x] Die Züge zählen.
+
+Das Spiel ist Mitlerweile schon fast Fertig Spielbar. Aber ich will auch noch mehr Features ins Spiel tun. Jetzt hat die Fackel einen Nutzen und Es zählt die Züge wie oft man etwas getan hat. 
+
+Hausaufgabe
+- [ ] Ein Ziel zum Gewinnen.
+- [ ] Osten und westen.
   
 
