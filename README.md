@@ -66,5 +66,20 @@ Das Spiel ist Mitlerweile schon fast Fertig Spielbar. Aber ich will auch noch me
 Hausaufgabe
 - [x] Ein Ziel zum Gewinnen.
 - [x] Osten und westen.
+
+
+**04.12.2026**
+- [x] Den Turm Fertigstellen
+- [x] Den Schlüssel einen nutzen geben.
+
+
+**11.12.2026**
+- [ ] Eine Option um links zu gehen.
+- [ ] Noch ein Neues Item.
+- [ ] Ein Option die man auch Failed.
+- [ ] Ein neues Ende.
+
+
+**
   
 
