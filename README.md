@@ -64,7 +64,7 @@ Hausaufgabe:
 Das Spiel ist Mitlerweile schon fast Fertig Spielbar. Aber ich will auch noch mehr Features ins Spiel tun. Jetzt hat die Fackel einen Nutzen und Es zählt die Züge wie oft man etwas getan hat. 
 
 Hausaufgabe
-- [ ] Ein Ziel zum Gewinnen.
-- [ ] Osten und westen.
+- [x] Ein Ziel zum Gewinnen.
+- [x] Osten und westen.
   
 
