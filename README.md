@@ -74,7 +74,7 @@ Hausaufgabe
 
 
 **11.12.2026**
-- [ ] Eine Option um links zu gehen.
+- [x] Eine Option um links zu gehen.
 - [ ] Noch ein Neues Item.
 - [ ] Ein Option die man auch Failed.
 - [ ] Ein neues Ende.
