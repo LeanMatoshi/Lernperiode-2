@@ -1,6 +1,6 @@
 using TextAdventure;
 
-
+// --- Name abfragen und begrüssen ---
 Console.Write("Wie heisst du? ");
 string? name = Console.ReadLine()?.Trim();
 if (string.IsNullOrEmpty(name))
@@ -9,109 +9,66 @@ if (string.IsNullOrEmpty(name))
 }
 Console.WriteLine($"Hallo, {name}");
 
-
-var halle = new Raum("Eingangshalle", "Eine grosse Halle mit knarrendem Holzboden.");
+// --- Räume anlegen und verbinden ---
 var keller = new Raum("Keller", "Es ist kalt und feucht. Irgendwo tropft es.");
-var turm = new Raum("Turmzimmer", "Ein enger Raum. In der Ecke glänzt etwas.");
-var kueche = new Raum("Küche", "Alte Töpfe, ein kalter Herd und ein Geruch, über den man nicht nachdenken will.");
-var gang = new Raum("Dunkler Gang", "Im Licht der Fackel siehst du nasse Steinwände.");
+var halle = new Raum("Eingangshalle", "Eine grosse Halle mit knarrendem Holzboden.");
+var turm = new Raum("Turmzimmer", "Ein enger Raum mit Aussicht auf nichts Besonderes.");
+var bibliothek = new Raum("Bibliothek", "Deckenhohe Regale voller Bücher, die garantiert niemand liest.");
 
-
+keller.Nord = halle;
+halle.Sued = keller;
 halle.Nord = turm;
 turm.Sued = halle;
+halle.West = bibliothek;
+bibliothek.Ost = halle;
 
-halle.Sued = keller;
-keller.Nord = halle;
+// --- Items verteilen ---
+keller.Items.Add("Schlüssel");
+halle.Items.Add("Fackel");
 
-halle.West = kueche;
-kueche.Ost = halle;
-
-keller.Sued = gang;
-gang.Nord = keller;
-
-
-kueche.Items.Add("Fackel");
-gang.Items.Add("Schlüssel");
-turm.Items.Add("Schatz");
-
-
+// --- Verschlossene Tür: Turm geht nur mit Schlüssel ---
 turm.BenoetigtesItem = "Schlüssel";
-turm.GesperrtText = "Die Tür zum Turm ist verschlossen. Du brauchst einen Schlüssel.";
-turm.OeffnenText = "Du schliesst die Turmtür mit dem Schlüssel auf.";
-
-gang.BenoetigtesItem = "Fackel";
-gang.GesperrtText = "Es ist stockdunkel. Ohne Licht gehst du da nicht rein.";
-gang.OeffnenText = "Du zündest die Fackel an und gehst in den dunklen Gang.";
 
 var inventar = new List<string>();
 Raum aktuellerRaum = halle;
-int zuege = 0;
-bool gewonnen = false;
 
 Console.WriteLine("Tipp: Mit 'hilfe' siehst du alle Befehle.");
 aktuellerRaum.Ausgeben();
 
+// --- Hauptschleife: endet erst bei "beenden" ---
 bool laeuft = true;
 while (laeuft)
 {
     Console.Write("> ");
     string eingabe = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
 
-   
-    if (eingabe.StartsWith("gehe "))
-    {
-        string richtung = eingabe.Substring(5).Trim();
-        Raum? ziel;
-
-        switch (richtung)
-        {
-            case "nord":
-                ziel = aktuellerRaum.Nord;
-                break;
-            case "süd":
-            case "sued":
-                ziel = aktuellerRaum.Sued;
-                break;
-            case "ost":
-                ziel = aktuellerRaum.Ost;
-                break;
-            case "west":
-                ziel = aktuellerRaum.West;
-                break;
-            default:
-                Console.WriteLine("Welche Richtung? nord, süd, ost oder west.");
-                continue;
-        }
-
-        Raum neuerRaum = Gehe(aktuellerRaum, ziel, inventar);
-        if (neuerRaum != aktuellerRaum)
-        {
-            zuege++;
-        }
-        aktuellerRaum = neuerRaum;
-        continue;
-    }
-
-   
     if (eingabe.StartsWith("nimm "))
     {
-        string? genommen = Nimm(aktuellerRaum, inventar, eingabe.Substring(5).Trim());
-
-        if (genommen == "Schatz")
-        {
-            Console.WriteLine();
-            Console.WriteLine("*** Du hast den Schatz gefunden. GEWONNEN! ***");
-            gewonnen = true;
-            laeuft = false;
-        }
+        Nimm(aktuellerRaum, inventar, eingabe.Substring(5).Trim());
         continue;
     }
 
-    
     switch (eingabe)
     {
         case "beenden":
             laeuft = false;
+            break;
+
+        case "gehe nord":
+            aktuellerRaum = Gehe(aktuellerRaum, aktuellerRaum.Nord, inventar);
+            break;
+
+        case "gehe süd":
+        case "gehe sued":
+            aktuellerRaum = Gehe(aktuellerRaum, aktuellerRaum.Sued, inventar);
+            break;
+
+        case "gehe west":
+            aktuellerRaum = Gehe(aktuellerRaum, aktuellerRaum.West, inventar);
+            break;
+
+        case "gehe ost":
+            aktuellerRaum = Gehe(aktuellerRaum, aktuellerRaum.Ost, inventar);
             break;
 
         case "umschauen":
@@ -138,17 +95,9 @@ while (laeuft)
     }
 }
 
+Console.WriteLine($"Tschüss, {name}!");
 
-if (gewonnen)
-{
-    Console.WriteLine($"Gut gemacht, {name}! Du hast {zuege} Züge gebraucht.");
-}
-else
-{
-    Console.WriteLine($"Tschüss, {name}! Du bist {zuege} Züge weit gekommen.");
-}
-
-
+// Wechselt in den Zielraum, falls es einen gibt und die Tür nicht verschlossen ist.
 static Raum Gehe(Raum aktuell, Raum? ziel, List<string> inventar)
 {
     if (ziel == null)
@@ -162,11 +111,11 @@ static Raum Gehe(Raum aktuell, Raum? ziel, List<string> inventar)
         bool hatItem = inventar.Any(i => i.Equals(ziel.BenoetigtesItem, StringComparison.OrdinalIgnoreCase));
         if (!hatItem)
         {
-            Console.WriteLine(ziel.GesperrtText ?? $"Gesperrt. Dir fehlt: {ziel.BenoetigtesItem}");
+            Console.WriteLine($"Die Tür ist verschlossen. Dir fehlt: {ziel.BenoetigtesItem}");
             return aktuell;
         }
 
-        Console.WriteLine(ziel.OeffnenText ?? $"Du benutzt: {ziel.BenoetigtesItem}");
+        Console.WriteLine($"Du schliesst die Tür mit dem {ziel.BenoetigtesItem} auf.");
         ziel.BenoetigtesItem = null;
     }
 
@@ -174,30 +123,29 @@ static Raum Gehe(Raum aktuell, Raum? ziel, List<string> inventar)
     return ziel;
 }
 
-static string? Nimm(Raum raum, List<string> inventar, string itemName)
+// Nimmt ein Item aus dem Raum ins Inventar.
+static void Nimm(Raum raum, List<string> inventar, string itemName)
 {
     string? gefunden = raum.Items.FirstOrDefault(i => i.Equals(itemName, StringComparison.OrdinalIgnoreCase));
 
     if (gefunden == null)
     {
         Console.WriteLine($"Hier gibt es kein '{itemName}'.");
-        return null;
+        return;
     }
 
     raum.Items.Remove(gefunden);
     inventar.Add(gefunden);
     Console.WriteLine($"Du nimmst: {gefunden}");
-    return gefunden;
 }
 
 static void ZeigeHilfe()
 {
     Console.WriteLine("Befehle:");
-    Console.WriteLine("  gehe nord/süd/ost/west - Raum wechseln");
-    Console.WriteLine("  umschauen              - Raum nochmal anzeigen");
-    Console.WriteLine("  nimm [item]            - Gegenstand aufheben");
-    Console.WriteLine("  inventar               - zeigt, was du trägst");
-    Console.WriteLine("  hilfe                  - diese Liste");
-    Console.WriteLine("  beenden                - Spiel beenden");
+    Console.WriteLine("  gehe nord/süd/west/ost - Raum wechseln");
+    Console.WriteLine("  umschauen             - Raum nochmal anzeigen");
+    Console.WriteLine("  nimm [item]           - Gegenstand aufheben");
+    Console.WriteLine("  inventar              - zeigt, was du trägst");
+    Console.WriteLine("  hilfe                 - diese Liste");
+    Console.WriteLine("  beenden               - Spiel beenden");
 }
-
