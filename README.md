@@ -75,11 +75,18 @@ Hausaufgabe
 
 **11.12.2026**
 - [x] Eine Option um links zu gehen.
-- [ ] Noch ein Neues Item.
-- [ ] Ein Option die man auch Failed.
-- [ ] Ein neues Ende.
+- [x] Ich will einen Garten adden.
 
 
-**
+**18.12.2026**
+- [x] Einen Wächter am Turm den Man besiegen muss.
+- [x] Ich will das man auch Lebenspunkte hat.
+- [x] Man bekommt Lebenspunkte durch einen Apfel
+- [x] Ich will Sachen zum essen haben.
+- [x] Ich will noch ränge am Schluss haben um angezeigt zu werden wie gut man war.
+- [x] Ich will die Züge noch tracken.
+Jetzt bin Ich Fertig mit dem Spiel. Mir hat das Projekt sehr gefallen. Ich würde beim nächstes mal aber trotzdem etwas anderes nehmen zur abwechslung. Man kann sich Heilen und man braucht ein Schwert um gegen einen Gegner zu kämpfen.
+
+
   
 
